@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Surprise!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+        .container {
+            text-align: center;
+            max-width: 600px;
+            padding: 20px;
+            position: relative;
+        }
+        .screen {
+            display: none;
+            animation: fadeIn 1s ease-in-out;
+        }
+        .screen.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .gift-box {
+            font-size: 100px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            animation: bounce 2s infinite;
+        }
+        .gift-box:hover {
+            transform: scale(1.1);
+        }
+        .message {
+            font-size: 24px;
+            color: #ff1493;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            font-weight: bold;
+        }
+        .subtitle {
+            font-size: 18px;
+            color: #8b008b;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+        .button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 20px 10px;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        .emoji {
+            font-size: 30px;
+            margin: 0 10px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+        .emoji:nth-child(2) { animation-delay: 0.5s; }
+        .emoji:nth-child(3) { animation-delay: 1s; }
+        .emoji:nth-child(4) { animation-delay: 1.5s; }
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff6b6b;
+            animation: confetti-fall 3s linear infinite;
+        }
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        .birthday-cake {
+            font-size: 80px;
+            margin: 20px 0;
+            animation: bounce 1.5s infinite;
+        }
+        .sparkle {
+            position: absolute;
+            font-size: 20px;
+            animation: sparkle 1.5s infinite;
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        .final-message {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin: 20px 0;
+        }
+        .skip-warning {
+            color: #ff4757;
+            font-size: 16px;
+            margin-top: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .skip-warning.show {
+            opacity: 1;
+        }
+        .hidden-button {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        /* Music Controls */
+        .music-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        .music-btn {
+            background: rgba(255, 107, 107, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .music-btn:hover {
+            transform: scale(1.1);
+            background: rgba(255, 107, 107, 1);
+        }
+        /* Streamable Video Container Styling */
+        .video-container {
+            margin: 20px auto;
+            max-width: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            animation: float 4s ease-in-out infinite;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            padding: 5px;
+            position: relative;
+        }
+        .video-container:hover {
+            transform: scale(1.02);
+            transition: transform 0.3s ease;
+        }
+        /* Memory Photo Styling */
+        .memory-photo {
+            margin: 20px auto;
+            max-width: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+        .special-image {
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .memory-photo:hover .special-image {
+            transform: scale(1.05);
+        }
+            .message {
+                font-size: 20px;
+            }
+            .subtitle {
+                font-size: 16px;
+            }
+            .button {
+                font-size: 16px;
+                padding: 12px 25px;
+            }
+            .music-controls {
+                top: 10px;
+                right: 10px;
+            }
+            .music-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+        }
+        /* Party Popper Animation */
+        .party-popper {
+            position: fixed;
+            top: var(--y);
+            left: var(--x);
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: gold;
+            opacity: 0;
+            animation: popper-fall 1s forwards, popper-spin 0.5s infinite;
+            pointer-events: none;
+            z-index: 999;
+        }
+        .party-popper::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 10px;
+            background-color: red;
+        }
+        @keyframes popper-fall {
+            0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+            100% { opacity: 0; transform: translateY(200px) rotate(720deg); }
+        }
+        @keyframes popper-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="music-controls">
+        <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
+        <button class="music-btn" id="specialMusicBtn" onclick="toggleSpecialMusic()" style="margin-left: 10px;">🎶</button>
+    </div>
+    <div style="display:none;">
+        <iframe id="youtube-player" width="1" height="1" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <audio id="special-audio" loop preload="auto">
+            <source src="https://www.youtube.com/watch?v=i2ceSzs2y4Q" type="audio/mpeg">
+        </audio>
+    </div>
+    <div class="container">
+        <div class="screen active" id="screen1">
+            <div class="message">Open the gift, cutie! 💝</div>
+            <div class="gift-box" onclick="nextScreen()">🎁</div>
+            <div class="subtitle">Tap the gift for your birthday surprise!</div>
+        </div>
+        <div class="screen" id="screen2">
+            <div class="message">Happy Birthday, gorgeous! 🌟</div>
+            <div class="birthday-cake">🎂</div>
+            <div class="subtitle">Today is all about celebrating YOU!</div>
+            <button class="button" onclick="nextScreen()">Tap here for your birthday surprise! 🎉</button>
+        </div>
+        <div class="screen" id="screen3">
+            <div class="emoji">🎂</div>
+            <div class="emoji">🎁</div>
+            <div class="emoji">🥳</div>
+            <div class="emoji">💖</div>
+            <div class="message">You shine brighter every year! ✨</div>
+            <button class="button" onclick="nextScreen()">Continue the magic!</button>
+        </div>
+        <div class="screen" id="screen4">
+            <div class="message">A special memory for you! 💕</div>
+            <div class="memory-photo">
+                <img src="https://ik.imagekit.io/jwx2sfqo5/WhatsApp%20Image%202025-08-05%20at%2021.14.22_ed95cd4b.png?updatedAt=1754411489907" alt="Special Memory" class="special-image">
+            </div>
+            <div class="subtitle">This moment is precious and beautiful, just like you! ✨</div>
+            <button class="button" onclick="nextScreen()">Continue the celebration! 💖</button>
+        </div>
+        <div class="screen" id="screen5">
+            <div class="message"> 🤡Heppi Budday to you🤡 </div>
+            <div class="video-container">
+                <div style="position:relative; width:100%; height:0px; padding-bottom:177.632%">
+                    <iframe allow="fullscreen;autoplay" allowfullscreen height="100%" src="https://streamable.com/e/xndw11?autoplay=1" width="100%" style="border:none; width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden; border-radius:15px;"></iframe>
+                </div>
+            </div>
+            <div class="subtitle">This beautiful moment captures your amazing spirit! 💫</div>
+            <button class="button" onclick="nextScreen()">Continue the magic! ✨</button>
+        </div>
+        <div class="screen" id="screen6">
+            <div class="message">Do you know what makes today extra special?</div>
+            <div class="subtitle">It's YOUR birthday! 🎈</div>
+            <button class="button" onclick="nextScreen()">Tell me more!</button>
+            <button class="button hidden-button" id="skipBtn" onclick="showSkipWarning()">Skip</button>
+        </div>
+        <div class="screen" id="screen5">
+            <div class="message">Do you know what makes today extra special?</div>
+            <div class="subtitle">It's YOUR birthday! 🎈</div>
+            <button class="button" onclick="nextScreen()">Tell me more!</button>
+            <button class="button hidden-button" id="skipBtn" onclick="showSkipWarning()">Skip</button>
+        </div>
+        <div class="screen" id="screen6">
+            <div class="message">Do you know what makes today extra special?</div>
+            <div class="subtitle">It's YOUR birthday! 🎈</div>
+            <button class="button" onclick="nextScreen()">Tell me more!</button>
+            <button class="button hidden-button" id="skipBtn" onclick="showSkipWarning()">Skip</button>
+        </div>
+        <div class="screen" id="screen7">
+            <div class="final-message">
+                <div class="message">Today, I wish you a year filled with:</div>
+                <div class="subtitle">
+                    💫 Laughter that echoes through your days<br>
+                    💕 Love that fills your heart<br>
+                    🌈 Unforgettable moments that become treasured memories<br><br>
+                    Remember, you deserve every happiness in the world!
+                </div>
+            </div>
+            <button class="button" onclick="nextScreen()">Tap to continue the celebration!</button>
+        </div>
+        <div class="screen" id="screen8">
+            <div class="message">🎉 HAPPY BIRTHDAY! 🎉</div>
+            <div class="birthday-cake">🎂</div>
+            <div class="subtitle">
+                Celebrate big and enjoy every moment!<br>
+                You are absolutely amazing! ✨
+            </div>
+            <button class="button" onclick="restartCelebration()">Celebrate Again! 🎊</button>
+        </div>
+        <div class="skip-warning" id="skipWarning">
+            Oops! You can't skip this birthday magic! 🪄
+        </div>
+    </div>
+    <div class="sparkle" style="top: 10%; left: 10%;">✨</div>
+    <div class="sparkle" style="top: 20%; right: 15%;">⭐</div>
+    <div class="sparkle" style="bottom: 20%; left: 20%;">💫</div>
+    <div class="sparkle" style="bottom: 10%; right: 10%;">✨</div>
+    
+    <script>
+        let currentScreen = 1;
+        const totalScreens = 8;
+        let musicPlaying = false;
+        let specialMusicPlaying = false;
+        let player; // YouTube Player object
+        
+        // Load the YouTube Iframe Player API asynchronously
+        const tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        const firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('youtube-player', {
+                height: '390',
+                width: '640',
+                videoId: '2-ZxoQczqM0', // The ID from your YouTube Short link
+                playerVars: {
+                    'playsinline': 1,
+                    'autoplay': 0, // We will start it on click
+                    'loop': 1,
+                    'playlist': '2-ZxoQczqM0' // Important for looping
+                },
+                events: {
+                    'onReady': onPlayerReady,
+                    'onStateChange': onPlayerStateChange
+                }
+            });
+        }
+        
+        function onPlayerReady(event) {
+            // Player is ready, but we won't autoplay to respect user's wishes
+        }
+
+        function onPlayerStateChange(event) {
+            // When the video ends (state 0), we restart it
+            if (event.data === 0) {
+                player.seekTo(0);
+                player.playVideo();
+            }
+        }
+
+        function toggleMusic() {
+            const musicBtn = document.getElementById('musicBtn');
+            if (musicPlaying) {
+                player.pauseVideo();
+                musicBtn.textContent = '🎵';
+                musicPlaying = false;
+            } else {
+                player.playVideo();
+                musicBtn.textContent = '🔇';
+                musicPlaying = true;
+            }
+        }
+        
+        function toggleSpecialMusic() {
+            const specialMusicBtn = document.getElementById('specialMusicBtn');
+            
+            // Since YouTube doesn't allow direct audio streaming, let's open the music in a new tab
+            if (!specialMusicPlaying) {
+                window.open('https://youtu.be/i2ceSzs2y4Q?autoplay=1', '_blank');
+                specialMusicBtn.textContent = '🔇';
+                specialMusicPlaying = true;
+                
+                // Reset button after a few seconds
+                setTimeout(() => {
+                    specialMusicBtn.textContent = '🎶';
+                    specialMusicPlaying = false;
+                }, 3000);
+            }
+        }
+        
+        // Party Popper Animation
+        function createPartyPoppers() {
+            const numberOfPoppers = 20; // Adjust the number of poppers
+            for (let i = 0; i < numberOfPoppers; i++) {
+                const popper = document.createElement('div');
+                popper.className = 'party-popper';
+                const x = Math.random() * 100;
+                const y = Math.random() * 30 + 20; // Start from the top portion
+                popper.style.setProperty('--x', `${x}vw`);
+                popper.style.setProperty('--y', `${y}vh`);
+                popper.style.backgroundColor = ['gold', 'silver', 'red', 'blue', 'green'][Math.floor(Math.random() * 5)]; // Random colors
+                document.body.appendChild(popper);
+
+                // Remove popper after animation
+                setTimeout(() => {
+                    popper.remove();
+                }, 1000);
+            }
+        }
+
+        function nextScreen() {
+            document.getElementById(`screen${currentScreen}`).classList.remove('active');
+            currentScreen++;
+            if (currentScreen > totalScreens) {
+                currentScreen = 1;
+            }
+            createPartyPoppers();
+            setTimeout(() => {
+                document.getElementById(`screen${currentScreen}`).classList.add('active');
+                // Show skip button on screen 6
+                if (currentScreen === 6) {
+                    setTimeout(() => {
+                        document.getElementById('skipBtn').classList.remove('hidden-button');
+                    }, 2000);
+                }
+                // Add confetti on final screen
+                if (currentScreen === 8) {
+                    createConfetti();
+                }
+            }, 100);
+        }
+        function showSkipWarning() {
+            const warning = document.getElementById('skipWarning');
+            warning.classList.add('show');
+            setTimeout(() => {
+                warning.classList.remove('show');
+            }, 3000);
+        }
+        function restartCelebration() {
+            currentScreen = 1;
+            document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
+            document.getElementById('screen1').classList.add('active');
+            document.getElementById('skipBtn').classList.add('hidden-button');
+            createPartyPoppers();
+        }
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffeaa7', '#fd79a8'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }, i * 100);
+            }
+        }
+        // Add some sparkle animations
+        setInterval(() => {
+            document.querySelectorAll('.sparkle').forEach(sparkle => {
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+            });
+        }, 3000);
+    </script>
+</body>
+</html>
